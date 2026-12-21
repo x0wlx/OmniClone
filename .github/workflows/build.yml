@@ -2,6 +2,7 @@ name: Build LSPosed Module APK
 
 on:
   push:
+    tags: [ "v*" ]
     branches: [ main, master ]
   pull_request:
   workflow_dispatch:
@@ -34,3 +35,22 @@ jobs:
           name: OmniClone-release
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: OmniClone-release
+          path: dist
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
+          generate_release_notes: true
