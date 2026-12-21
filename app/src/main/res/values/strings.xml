@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">OmniClone</string>
-    <string name="module_description">Unlock vivo OriginOS 4 native App Clone whitelist for all third-party apps (no system_server hook)</string>
+    <string name="module_description">解锁 vivo OriginOS 原生应用分身白名单，让所有第三方应用都能创建分身（不 Hook system_server）</string>
 </resources>

@@ -2,7 +2,7 @@ name: Build LSPosed Module APK
 
 on:
   push:
-    tags: [ "v*" ]
+    tags: [ "v*", "[0-9]*-*" ]
     branches: [ main, master ]
   pull_request:
   workflow_dispatch:
