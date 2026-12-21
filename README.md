@@ -13,4 +13,4 @@
 
 ## 开源协议
 
-GPL-3.0 OR MITNC-1.0 双协议二选一，GPL 为主。详见 `LICENSE` 与 `LICENSE-MITNC-1.0`。
+MITNC-1.0。详见 `LICENSE`。
