@@ -9,7 +9,7 @@
 
 ## 兼容性
 
-基于 vivo OriginOS 4（Android 14）样本逆向开发，**尚未完成真机实测**；其他 OriginOS 版本与 iQOO 机型未测试，不保证可用。
+已在 vivo OriginOS 4（Android 14）真机测试通过；其他 OriginOS 版本与 iQOO 机型未测试，不保证可用。
 
 ## 开源协议
 
