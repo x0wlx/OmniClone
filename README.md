@@ -5,7 +5,7 @@
 - 包名：`io.github.x0wlx.omniclone`
 - 作用域：`com.bbk.launcher2`（系统桌面）+ `com.vivo.doubleinstance`（应用分身）+ `com.vivo.sps`，不 Hook `android`（system_server）
 - 纯内存 Hook，不修改系统分区与 `/data/bbkcore` 白名单文件
-- 基于 libxposed API 100，minSdk 30 / targetSdk 34
+- 基于 libxposed API 102，minSdk 30 / targetSdk 34
 
 ## 兼容性
 

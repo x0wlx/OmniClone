@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.x0wlx.omniclone"
         minSdk = 30
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     buildTypes {
@@ -57,5 +57,5 @@ android {
 }
 
 dependencies {
-    compileOnly("io.github.libxposed:api:100")
+    compileOnly("io.github.libxposed:api:102.0.0")
 }

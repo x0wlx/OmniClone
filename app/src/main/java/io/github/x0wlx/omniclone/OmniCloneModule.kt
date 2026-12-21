@@ -1,27 +1,31 @@
 package io.github.x0wlx.omniclone
 
-import io.github.libxposed.api.XposedInterface
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface
 import java.util.concurrent.atomic.AtomicBoolean
 
-class OmniCloneModule(
-    base: XposedInterface,
-    param: XposedModuleInterface.ModuleLoadedParam
-) : XposedModule(base, param) {
+class OmniCloneModule : XposedModule() {
 
-    private val processName: String = param.processName
-    private val isSystemServer: Boolean = param.isSystemServer
+    @Volatile
+    private var processName: String = ""
+
+    @Volatile
+    private var isSystemServer: Boolean = false
 
     private val launcherHooked = AtomicBoolean(false)
     private val doubleInstanceUiHooked = AtomicBoolean(false)
     private val doubleInstanceSpsHooked = AtomicBoolean(false)
 
-    init {
-        OmniCloneLog.i("Module loaded in process=$processName, isSystemServer=$isSystemServer, api=${XposedInterface.API}")
+    override fun onModuleLoaded(param: XposedModuleInterface.ModuleLoadedParam) {
+        processName = param.processName
+        isSystemServer = param.isSystemServer
+        OmniCloneLog.i(
+            "Module loaded in process=$processName, isSystemServer=$isSystemServer, " +
+                "api=$apiVersion, framework=$frameworkName($frameworkVersionCode)"
+        )
     }
 
-    override fun onPackageLoaded(param: XposedModuleInterface.PackageLoadedParam) {
+    override fun onPackageReady(param: XposedModuleInterface.PackageReadyParam) {
         if (isSystemServer) {
             OmniCloneLog.w("Ignoring system_server load by design")
             return
@@ -60,13 +64,13 @@ class OmniCloneModule(
 
             PKG_SPS -> {
                 // com.vivo.sps is the host process; actual DoubleInstance.apk classes arrive in
-                // the subsequent onPackageLoaded(packageName == "com.vivo.doubleinstance") callback.
+                // the subsequent onPackageReady(packageName == "com.vivo.doubleinstance") callback.
                 OmniCloneLog.i("Host process com.vivo.sps initialized, waiting for com.vivo.doubleinstance load")
             }
         }
     }
 
-    override fun onSystemServerLoaded(param: XposedModuleInterface.SystemServerLoadedParam) {
+    override fun onSystemServerStarting(param: XposedModuleInterface.SystemServerStartingParam) {
         // Explicitly do nothing in system_server to avoid any Watchdog reboot risk on temporary root.
     }
 
