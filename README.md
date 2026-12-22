@@ -1,4 +1,4 @@
-# OmniClone
+# vivo 多开分身（OmniClone）
 
 解锁 vivo OriginOS 原生应用分身白名单的 LSPosed 模块：让所有第三方应用都能通过系统原生界面（桌面长按菜单、分身设置页、跨应用双开选择器）创建分身。
 
